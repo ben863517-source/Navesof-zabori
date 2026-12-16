@@ -5,9 +5,9 @@ export const phone = "tel:+74957497018";
 export const maps = "https://yandex.ru/maps/org/navesof/1267380687";
 export const email = "info@navesof.ru";
 const links = [
-  ["types", "Виды навесов"],
-  ["work", "Этапы"],
   ["projects", "Проекты"],
+  ["types", "Типы навесов"],
+  ["work", "Как мы работаем"],
   ["reviews", "Отзывы"],
   ["contacts", "Контакты"],
 ];

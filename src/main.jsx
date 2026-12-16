@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import { ViteReactSSG } from "vite-react-ssg/single-page";
 import "@fontsource-variable/manrope";
@@ -15,15 +16,11 @@ function Benefits() {
     <section className="wrap section benefits">
       <h2>Кровля и сроки</h2>
       <div>
-        <strong>
-          <span data-count>4</span> материала
-        </strong>
+        <strong>4 материала</strong>
         <p>Поликарбонат, профлист, металлочерепица и мягкая кровля.</p>
       </div>
       <div>
-        <strong>
-          Около <span data-count>3</span> недель
-        </strong>
+        <strong>Около 3 недель</strong>
         <p>На производство и монтаж конструкции.</p>
       </div>
     </section>
@@ -35,16 +32,19 @@ function Reviews() {
       <h2>Отзывы заказчиков</h2>
       <div className="quotes">
         {[
-          ["Анна Рубцова", "После ребят осталась чистота, весь мусор вывезли"],
+          ["Анна Р.", "После ребят осталась чистота, весь мусор вывезли"],
           [
-            "Елена Албатова",
+            "Елена А.",
             "Само изготовление и монтаж навеса прошло без проблем и задержек.",
           ],
         ].map(([name, text]) => (
           <figure key={name}>
             <blockquote>«{text}»</blockquote>
             <figcaption>
-              {name} · <a href={maps}>Яндекс Карты ↗</a>
+              {name} ·{" "}
+              <a href={maps}>
+                Яндекс Карты <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
             </figcaption>
           </figure>
         ))}
@@ -79,9 +79,9 @@ function App() {
       <main>
         <Hero />
         <Trust />
+        <Projects />
         <Catalog choose={choose} />
         <Work />
-        <Projects />
         <Benefits />
         <Reviews />
         <Estimate type={type} choose={choose} />

@@ -14,7 +14,7 @@
   gap: 20px;
 }
 .facts {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   padding-block: 32px;
   gap: 0;
 }
@@ -46,9 +46,7 @@ figcaption a,
   font-weight: 550;
   letter-spacing: -0.04em;
 }
-.facts > div:last-child strong {
-  font-size: clamp(17px, 1.65vw, 27px);
-}
+
 .facts p,
 .section p,
 .foot small,
@@ -57,7 +55,7 @@ figcaption a,
   color: var(--muted);
 }
 .section {
-  padding-top: clamp(62px, 8vw, 128px);
+  padding-top: clamp(42px, 5.3vw, 85px);
 }
 h2 {
   font-size: clamp(36px, 4.2vw, 74px);
@@ -260,7 +258,7 @@ figcaption a,
   align-items: center;
 }
 .split {
-  margin-top: 76px;
+  margin-top: 50px;
   background: #191a1b;
 }
 .split .overline {
@@ -295,7 +293,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: 90px;
+  padding-block: 60px;
   gap: 22px;
 }
 .call h2 {
@@ -365,13 +363,7 @@ footer {
   .facts > div:nth-child(2) {
     border: 0;
   }
-  .facts > div:last-child {
-    grid-column: 1/-1;
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-    margin-top: 14px;
-    justify-content: start;
-  }
+
   .facts p {
     font-size: 14px;
   }
@@ -413,7 +405,7 @@ footer {
   .call {
     flex-direction: column;
     align-items: start;
-    padding-block: 60px;
+    padding-block: 40px;
   }
   footer {
     padding-bottom: 115px;
@@ -421,4 +413,39 @@ footer {
   h2 {
     margin-bottom: 24px;
   }
+}
+
+form {
+  position: relative;
+}
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+label.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.55;
+}
+.consent input {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--gold);
+}
+.consent a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+form button:disabled {
+  opacity: 0.65;
+}
+.foot a,
+figcaption a {
+  gap: 4px;
 }

@@ -27,22 +27,5 @@ export function reveal() {
       }),
     );
   }
-  for (const el of document.querySelectorAll("[data-count]")) {
-    const target = Number(el.textContent);
-    cleanup.push(
-      inView(el, () => {
-        const counter = animate(0, target, {
-          type: "spring",
-          stiffness: 55,
-          damping: 13,
-          onUpdate: (n) => (el.textContent = Math.round(n)),
-        });
-        cleanup.push(() => {
-          counter.stop();
-          el.textContent = target;
-        });
-      }),
-    );
-  }
   return () => cleanup.forEach((fn) => fn());
 }

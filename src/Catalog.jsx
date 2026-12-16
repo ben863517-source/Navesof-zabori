@@ -1,18 +1,17 @@
+import { types } from "../shared/types.js";
 import React, { useState } from "react";
 import {
   ArrowUpRight,
   ShieldCheck,
   Factory,
-  Layers3,
   Ruler,
   PencilRuler,
   Hammer,
   HardHat,
 } from "lucide-react";
 const stats = [
-  [Factory, "17+ лет", "на рынке"],
+  [Factory, "Более 17 лет", "на рынке"],
   [ShieldCheck, "10 лет", "гарантии"],
-  [Layers3, "[число объектов]", "выполнено"],
 ];
 export function Trust() {
   return (
@@ -36,21 +35,10 @@ const covers = [
   [1, 1536, 864, "Стальная арка над площадкой"],
   [9, 1200, 900, "Кровля вдоль стены дома"],
 ];
-export const types = [
-  "Автомобильный",
-  "Арочный",
-  "Приставной",
-  "Односкатный",
-  "Двухскатный",
-  "Для барбекю",
-  "Веранда",
-  "Промышленный",
-  "Сборно-разборный",
-];
 export function Catalog({ choose }) {
   return (
     <section id="types" className="wrap section">
-      <h2>Виды навесов</h2>
+      <h2>Типы навесов</h2>
       <div className="catalog">
         {types.map((name, i) => {
           const photo = covers[i];
@@ -100,7 +88,7 @@ export function Work() {
   const Icon = steps[active][2];
   return (
     <section id="work" className="wrap section">
-      <h2>Этапы работы</h2>
+      <h2>Как мы работаем</h2>
       <div className="process">
         <div className="orbit">
           <div

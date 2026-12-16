@@ -45,7 +45,8 @@ strong,
 header {
   position: fixed;
   inset: 0 0 auto;
-  background: #0d0e0ff5;
+  background: #151617;
+  backdrop-filter: blur(12px);
   z-index: 10;
   border-bottom: 1px solid var(--line);
 }
@@ -117,7 +118,7 @@ main {
 }
 .scene,
 .hero:before,
-.hero canvas {
+.hero .glint {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -144,7 +145,7 @@ main {
     linear-gradient(0deg, #090a0ce8, transparent 32%);
   z-index: -2;
 }
-.hero canvas {
+.hero .glint {
   z-index: -1;
 }
 .stage {
@@ -428,5 +429,27 @@ h1 span {
     background: #101112b5;
     padding-left: 12px;
     border-radius: 30px;
+  }
+}
+
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .glint {
+    background: linear-gradient(
+      110deg,
+      transparent 40%,
+      #e0b27413 50%,
+      transparent 60%
+    );
+    animation: glint 8s ease-in-out infinite alternate;
+  }
+  @keyframes glint {
+    from {
+      transform: translateX(-20%);
+      opacity: 0.2;
+    }
+    to {
+      transform: translateX(20%);
+      opacity: 0.8;
+    }
   }
 }

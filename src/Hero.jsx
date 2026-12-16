@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState } from "react";
 import {
   MapPin,
   ArrowUpRight,
@@ -14,29 +14,6 @@ const photos = [
 ];
 export default function Hero() {
   const [index, set] = useState(0);
-  const canvas = useRef(null);
-  useEffect(() => {
-    const el = canvas.current;
-    const query = matchMedia(
-      "(min-width: 960px) and (prefers-reduced-motion: no-preference)",
-    );
-    let dispose,
-      alive = true;
-    async function sync() {
-      dispose?.();
-      if (query.matches) {
-        const { illuminate } = await import("./metal");
-        if (alive && query.matches) dispose = illuminate(el);
-      }
-    }
-    sync();
-    query.addEventListener("change", sync);
-    return () => {
-      alive = false;
-      dispose?.();
-      query.removeEventListener("change", sync);
-    };
-  }, []);
   const [id, w, h, alt] = photos[index];
   return (
     <section className="hero">
@@ -57,7 +34,7 @@ export default function Hero() {
           fetchPriority="high"
         />
       </picture>
-      <canvas ref={canvas} aria-hidden="true" width="540" height="248" />
+      <div className="glint" aria-hidden="true" />
       <div className="wrap stage">
         <div className="intro">
           <p className="location">
