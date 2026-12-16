@@ -1,11 +1,10 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { Button } from "./components/ui/button";
 import { Brand, email, maps, phone } from "./Header";
 import { choices } from "../shared/types.js";
 export function Estimate({ type, choose }) {
-  const [status, setStatus] = useState("idle");
-  const pending = useRef(false);
+  const [draft, setDraft] = useState("");
   const [number, setNumber] = useState("");
   function mask(value) {
     if (!number && /^[78]$/.test(value)) return "+7 ";
@@ -22,35 +21,19 @@ export function Estimate({ type, choose }) {
       (local.length > 8 ? "-" + local.slice(8) : "")
     );
   }
-  async function submit(e) {
+  function submit(e) {
     e.preventDefault();
-    if (pending.current) return;
-    const form = e.currentTarget;
-    const data = new FormData(form);
-    pending.current = true;
-    setStatus("sending");
-    try {
-      const response = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          phone: "+" + number.replace(/\D/g, ""),
-          type,
-          consent: data.has("consent"),
-          website: data.get("website"),
-        }),
-      });
-      if (!response.ok || !(await response.json()).ok) throw new Error();
-      form.reset();
-      setNumber("");
-      choose("");
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    } finally {
-      pending.current = false;
-    }
+    const data = new FormData(e.currentTarget);
+    if (data.get("website")) return;
+    const message = [
+      "Здравствуйте! Хочу рассчитать навес.",
+      "Имя: " + data.get("name").trim(),
+      "Телефон: " + number,
+      "Тип навеса: " + type,
+    ].join("\n");
+    const url = "https://t.me/Navesof?text=" + encodeURIComponent(message);
+    setDraft(url);
+    window.open(url, "_blank", "noopener,noreferrer");
   }
   return (
     <section className="wrap section split" id="estimate">
@@ -61,14 +44,15 @@ export function Estimate({ type, choose }) {
           <br />
           ваш навес?
         </h2>
-        <p>Оставьте телефон и выберите конструкцию для расчёта.</p>
+        <p>
+          Заполните форму — откроется чат @Navesof в Telegram с текстом заявки.
+          Нажмите «Отправить» в чате, чтобы передать её компании.
+        </p>
       </div>
       <form
-        method="post"
-        action="/api/lead"
         onSubmit={submit}
         onChange={() => {
-          if (status !== "sending") setStatus("idle");
+          setDraft("");
         }}
       >
         <label className="trap" aria-hidden="true">
@@ -124,17 +108,26 @@ export function Estimate({ type, choose }) {
             .
           </span>
         </label>
-        <Button type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Отправляется…" : "Отправить заявку"}{" "}
-          <ArrowUpRight size={18} />
+        <Button type="submit">
+          Открыть Telegram <ArrowUpRight size={18} />
         </Button>
         <small role="status">
-          {status === "sent"
-            ? "Заявка отправлена."
-            : status === "error"
-              ? "Не удалось отправить заявку. Повторите попытку или позвоните нам."
-              : ""}
+          {draft ? (
+            <>
+              Текст заявки подготовлен. Отправьте его в чате Telegram. Если чат
+              не открылся,{" "}
+              <a href={draft} target="_blank" rel="noopener noreferrer">
+                откройте его по ссылке
+              </a>
+              .
+            </>
+          ) : (
+            "Заявка будет отправлена после вашего подтверждения в Telegram."
+          )}
         </small>
+        <noscript>
+          <a href="https://t.me/Navesof">Написать @Navesof в Telegram</a>
+        </noscript>
       </form>
     </section>
   );
@@ -170,6 +163,13 @@ export function Footer() {
         </address>
         <div>
           <a href={phone}>+7 (495) 749-70-18</a>
+          <a
+            href="https://t.me/Navesof"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Telegram @Navesof <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
           <a href={"mailto:" + email}>{email}</a>
           <a href="https://www.navesof.ru/">
             www.navesof.ru <ArrowUpRight size={16} aria-hidden="true" />
