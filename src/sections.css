@@ -449,3 +449,27 @@ form button:disabled {
 figcaption a {
   gap: 4px;
 }
+
+.dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+.dimensions legend {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.estimate-result {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+.estimate-result h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+.estimate-price {
+  color: var(--gold) !important;
+  font-size: 24px;
+}

@@ -1,11 +1,17 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { Button } from "./components/ui/button";
 import { Brand, email, maps, phone } from "./Header";
 import { choices } from "../shared/types.js";
+import { roofing, estimate, formatNumber } from "./estimate";
 export function Estimate({ type, choose }) {
   const [draft, setDraft] = useState("");
   const [number, setNumber] = useState("");
+  const [length, setLength] = useState("");
+  const [width, setWidth] = useState("");
+  const [material, setMaterial] = useState("");
+  const calculation = estimate(length, width, material);
+  useEffect(() => setDraft(""), [type]);
   function mask(value) {
     if (!number && /^[78]$/.test(value)) return "+7 ";
     const digits = value.replace(/\D/g, "").replace(/^[78](?=\d{10}$)/, "");
@@ -24,12 +30,28 @@ export function Estimate({ type, choose }) {
   function submit(e) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    if (data.get("website")) return;
+    if (data.get("website") || !calculation || !roofing.includes(material))
+      return;
     const message = [
       "Здравствуйте! Хочу рассчитать навес.",
       "Имя: " + data.get("name").trim(),
       "Телефон: " + number,
       "Тип навеса: " + type,
+      "Размеры: " + length + " × " + width + " м",
+      "Площадь по габаритам: " + formatNumber(calculation.area) + " м²",
+      "Кровля: " + material,
+      calculation.total === null
+        ? "Прошу рассчитать стоимость."
+        : "Предварительная стоимость: " +
+          formatNumber(calculation.total) +
+          " ₽",
+      ...(calculation.total === null
+        ? []
+        : [
+            "Ставка: " + formatNumber(calculation.rate) + " ₽/м²",
+            "Включено: " + calculation.includes,
+            "Итоговая стоимость уточняется после согласования проекта.",
+          ]),
     ].join("\n");
     const url = "https://t.me/Navesof?text=" + encodeURIComponent(message);
     setDraft(url);
@@ -98,6 +120,87 @@ export function Estimate({ type, choose }) {
             ))}
           </select>
         </label>
+        <fieldset className="dimensions">
+          <legend>Размеры навеса</legend>
+          <label>
+            Длина, м
+            <input
+              name="length"
+              type="number"
+              inputMode="decimal"
+              min="0.5"
+              max="100"
+              step="0.1"
+              value={length}
+              onChange={(e) => setLength(e.target.value)}
+              placeholder="Например, 6"
+              required
+            />
+          </label>
+          <label>
+            Ширина, м
+            <input
+              name="width"
+              type="number"
+              inputMode="decimal"
+              min="0.5"
+              max="100"
+              step="0.1"
+              value={width}
+              onChange={(e) => setWidth(e.target.value)}
+              placeholder="Например, 4"
+              required
+            />
+          </label>
+        </fieldset>
+        <label>
+          Материал кровли
+          <select
+            name="roofing"
+            value={material}
+            onChange={(e) => setMaterial(e.target.value)}
+            required
+          >
+            <option value="" disabled>
+              Выберите кровлю
+            </option>
+            {roofing.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+        </label>
+        <div className="estimate-result" aria-live="polite">
+          <h3>Предварительный расчёт</h3>
+          {!calculation ? (
+            <p>Введите длину и ширину — от 0,5 до 100 м.</p>
+          ) : (
+            <>
+              <p>
+                Площадь по габаритам:{" "}
+                <strong>{formatNumber(calculation.area)} м²</strong>
+              </p>
+              {calculation.total === null ? (
+                <p>
+                  Стоимость рассчитает компания по выбранным размерам и кровле.
+                </p>
+              ) : (
+                <>
+                  <p>
+                    {formatNumber(calculation.area)} м² ×{" "}
+                    {formatNumber(calculation.rate)} ₽/м²
+                  </p>
+                  <p className="estimate-price">
+                    Ориентировочно {formatNumber(calculation.total)} ₽
+                  </p>
+                  <p>Включено: {calculation.includes}</p>
+                  <small>
+                    Итоговая стоимость уточняется после согласования проекта.
+                  </small>
+                </>
+              )}
+            </>
+          )}
+        </div>
         <label className="consent">
           <input name="consent" type="checkbox" required />
           <span>
